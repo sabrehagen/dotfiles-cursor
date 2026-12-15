@@ -1834,6 +1834,7 @@
     "remote.forwardOnOpen": false,
     "git.confirmSync": false,
     "window.titleBarStyle": "native",
+    "window.controlsStyle": "hidden",
     "debug.showBreakpointsInOverviewRuler": true,
     "debug.showInlineBreakpointCandidates": false,
     "editor.glyphMargin": false,

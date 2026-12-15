@@ -104,7 +104,7 @@
         "when": "!inDebugMode"
     },
     {
-        "key": "ctrl+shift+f",
+        "key": "ctrl+alt+f",
         "command": "workbench.action.terminal.focusFindWidget",
         "when": "terminalFocus"
     },
@@ -331,7 +331,7 @@
         "when": "terminalFocus"
     },
     {
-        "key": "ctrl+shift+f",
+        "key": "ctrl+alt+f",
         "command": "workbench.action.terminal.focusFind",
         "when": "terminalFindFocused && terminalProcessSupported || terminalFocus && terminalProcessSupported"
     },
@@ -631,5 +631,26 @@
         "key": "f3",
         "command": "actions.find",
         "when": "(editorFocus || activeEditorIsReviewChanges) && !findInputFocussed"
+    },
+    {
+        "key": "ctrl+alt+b",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+alt+e",
+        "command": "workbench.view.explorer"
+    },
+    {
+        "key": "ctrl+alt+f",
+        "command": "workbench.action.findInFiles",
+        "when": "!terminalFocus"
+    },
+    {
+        "key": "ctrl+alt+g",
+        "command": "workbench.view.scm"
+    },
+    {
+        "key": "ctrl+alt+x",
+        "command": "workbench.view.extensions"
     }
 ]
