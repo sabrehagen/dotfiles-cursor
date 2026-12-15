@@ -1,0 +1,5 @@
+body.no-titlebar-layout .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon,
+body.no-titlebar-layout .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .left-action-toolbar-container,
+.monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-extra-actions:not(.plan-breadcrumb-controls):not(.markdown-breadcrumb-controls) {
+  display: none !important;
+}

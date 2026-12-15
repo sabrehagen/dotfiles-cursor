@@ -1,2 +1,25 @@
 #!/bin/sh
+
+WORKBENCH_CSS=/usr/share/cursor/resources/app/out/vs/workbench/workbench.desktop.main.css
+PRODUCT_JSON=/usr/share/cursor/resources/app/product.json
+CUSTOM_CSS=$HOME/.config/Cursor/User/custom.css
+
+# Inject custom workbench CSS
+if ! awk '/^\/\* custom\.css \*\/$/{found=1; next} found' $WORKBENCH_CSS | cmp --silent - $CUSTOM_CSS; then
+  TMP_CSS=$(mktemp)
+  {
+    awk '/^\/\* custom\.css \*\/$/{exit} {print}' $WORKBENCH_CSS
+    echo '/* custom.css */'
+    cat $CUSTOM_CSS
+  } > $TMP_CSS
+  sudo tee $WORKBENCH_CSS < $TMP_CSS > /dev/null
+  rm $TMP_CSS
+
+  CHECKSUM=$(openssl dgst -sha256 -binary $WORKBENCH_CSS | base64 | tr --delete =)
+  TMP_PRODUCT=$(mktemp)
+  jq --arg checksum $CHECKSUM '.checksums["vs/workbench/workbench.desktop.main.css"] = $checksum' $PRODUCT_JSON > $TMP_PRODUCT
+  sudo tee $PRODUCT_JSON < $TMP_PRODUCT > /dev/null
+  rm $TMP_PRODUCT
+fi
+
 exec /usr/bin/cursor --classic "$@"
