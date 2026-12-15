@@ -1,5 +1,13 @@
 body.no-titlebar-layout .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon,
 body.no-titlebar-layout .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .left-action-toolbar-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .left-actions-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .layout-actions-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar .layout-actions-container,
 .monaco-workbench .part.editor > .content .editor-group-container .breadcrumbs-extra-actions:not(.plan-breadcrumb-controls):not(.markdown-breadcrumb-controls) {
   display: none !important;
+}
+
+body.no-titlebar-layout:not(.auxiliary-window) .monaco-workbench.linux .part.editor,
+body.no-titlebar-layout:not(.auxiliary-window) .monaco-workbench.linux.panelmaximized .part.panel {
+  padding-top: 35px !important;
 }

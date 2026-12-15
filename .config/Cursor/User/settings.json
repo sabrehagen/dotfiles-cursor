@@ -1835,6 +1835,8 @@
     "git.confirmSync": false,
     "window.titleBarStyle": "native",
     "window.controlsStyle": "hidden",
+    "workbench.editor.editorActionsLocation": "hidden",
+    "workbench.navigationControl.enabled": false,
     "debug.showBreakpointsInOverviewRuler": true,
     "debug.showInlineBreakpointCandidates": false,
     "editor.glyphMargin": false,
